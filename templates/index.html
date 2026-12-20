@@ -1,0 +1,11 @@
+{% extends "layout.html" %}{% block input %}
+<form id="heart-form">
+<div class="field-grid">
+{% for name, label, low, high, step, default, choices in fields %}
+<div class="field"><label for="{{name}}">{{label}}</label>
+{% if choices %}<select id="{{name}}" name="{{name}}" required>{% for option in choices %}<option value="{{option}}" {% if option==default %}selected{% endif %}>{{option}}</option>{% endfor %}</select>
+{% else %}<input id="{{name}}" name="{{name}}" type="number" min="{{low}}" max="{{high}}" step="{{step}}" value="{{default}}" required><small>Dataset range: {{low}}–{{high}}</small>{% endif %}</div>
+{% endfor %}
+</div><div class="button-row"><button class="primary" type="submit">Run classification</button><button class="secondary" type="reset">Restore example</button></div></form>
+<p class="hint">This default example is the original notebook's sample record; it is not a medical recommendation. Scores indicate the classifier's class preference.</p>
+{% endblock %}
