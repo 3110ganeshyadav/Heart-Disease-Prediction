@@ -1,62 +1,39 @@
-# HeartCare AI · Heart Disease Prediction
+# HeartCare AI
+Heart disease classification · Ganesh Yadav · CodeAlpha Machine Learning
 
-**Ganesh Yadav — CodeAlpha Machine Learning Internship**
+## Quick start
 
-A locally running, browser-based educational dashboard that uses the original trained logistic regression classifier. The dataset, notebook and saved estimator are preserved unchanged.
+1. On Windows, right-click the ZIP and select **Extract All**.
+2. Open **START_HERE.html** in Edge or Chrome. The app includes the trained model and works offline without installing Python.
+3. Try the prefilled record. Change a sample value and click Run classifier. Restore example resets the form. Download JSON report saves the model scores.
 
-## Features
+**Telugu quick start**  
+ZIP extract chesi START_HERE.html open cheyyi. Sample values marchi Run classifier click cheyyi. Original values kosam Restore example click cheyyi.
 
-- Form with all 13 original dataset features, range and category validation, and a restore-example action
-- Actual prediction and two class scores returned by the saved model (not simulated)
-- Downloadable JSON model-output report (no personal form inputs stored or included)
-- Responsive interface, model card, and error handling
+Use fictional data only. This educational classifier cannot diagnose heart disease or estimate personal medical risk.
 
-## Run locally (Windows / macOS / Linux)
+## Files
 
-Use Python 3.11 or 3.12. From the repository root:
-```bash
+- **START_HERE.html** includes the interface and prediction code in one file. Inputs are processed in the browser. The optional GitHub link needs internet.
+- **python_app/** contains the original GitHub project, including the saved model, training notebook, Flask app, templates, dependency list and tests. Read its README for model limitations.
+- **browser_source/** contains the editable browser modules, styling, assets and font license. The browser edition uses the original model parameters. Browser preprocessing may produce slightly different scores from Python.
+- **build_offline.py** rebuilds START_HERE.html from browser_source with standard Python 3. Run it only after editing the browser files.
+
+The original heart.csv dataset is in python_app. Use requirements-app.txt for Flask. This includes joblib.
+
+## Optional Python app on Windows
+
+Use Python 3.11 or 3.12. Open Command Prompt in the extracted project folder. The first installation needs internet.
+
+```bat
+cd python_app
 python -m venv .venv
-```
-Activate the environment:
-- Windows PowerShell: `.venv\Scripts\Activate.ps1`
-- Windows Command Prompt: `.venv\Scripts\activate.bat`
-- macOS/Linux: `source .venv/bin/activate`
-
-```bash
-python -m pip install -r requirements-app.txt
-python app.py
-```
-Open **http://127.0.0.1:8001**. No API key or external inference service is needed. To stop, press Ctrl+C in the terminal.
-
-## Project files
-
-| File | Purpose |
-|---|---|
-| app.py | Flask routes, original feature mapping, validation, inference |
-| templates/ | Responsive dashboard |
-| static/ | Styles, form interaction, result visualization |
-| heart_disease_model.pkl | Original trained scikit-learn classifier |
-| heart.csv | Original dataset |
-| Disease_Prediction_project.ipynb | Original training/evaluation notebook |
-| requirements-app.txt | App dependencies, including original estimator's scikit-learn version (1.6.1) |
-| tests/test_app.py | HTTP and real-model smoke tests |
-
-Run tests after installing dependencies:
-```bash
-python -m unittest discover -s tests -v
+.venv\Scripts\python.exe -m pip install -r requirements-app.txt
+.venv\Scripts\python.exe app.py
 ```
 
-## Model card and limitations
+Visit http://127.0.0.1:8001 in a browser. Press Ctrl+C in Command Prompt to stop the server.
 
-- Logistic regression trained on 13 raw features; no preprocessing/scaling is applied by the original notebook.
-- Target coding: 0 = disease absent, 1 = disease present in the dataset. Feature codes are those in the source CSV (the notebook does not document all category semantics).
-- Original notebook row-level holdout result: accuracy 79.51%, ROC-AUC approximately 0.877. These are historical results, not independent validation of this app.
-- The 1,025-row dataset contains 723 exact duplicate rows. The original random row-level split may have overlapping records, so its performance should not be treated as reliable evidence of generalization.
-- The app bounds inputs to the observed dataset range. Outputs are classifier scores, not calibrated individual medical risk. Do not use them for clinical decisions, diagnosis, triage or reassurance. Use fictional or dataset examples instead of personal health information.
-- Only load the trusted, repository-tracked pickle. Do not accept arbitrary model uploads.
+To run the app tests from python_app, use `.venv\Scripts\python.exe -m unittest discover -s tests -v`.
 
-Future research: deduplicate before splitting; use an independent validation set, assess calibration and subgroup performance, and document dataset provenance. A higher reported accuracy alone would not make this a medical device.
-
-## Credits
-
-Original model, notebook and project: Ganesh Yadav | CodeAlpha Machine Learning Internship.
+[GitHub source at the packaged revision](https://github.com/3110ganeshyadav/Heart-Disease-Prediction/tree/a41fcd1d3db254fc71451a4f588f004b9839c93b)

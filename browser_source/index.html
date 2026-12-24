@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HeartCare AI | Ganesh Yadav</title><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./style.css"></head>
+<body class="heart"><header><div class="topbar"><a class="brand" href="./"><span class="brandmark"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg></span>HeartCare AI</a><nav><a href="#workspace">Workspace</a><a href="#model">Model details</a></nav><a class="source" href="https://github.com/3110ganeshyadav/Heart-Disease-Prediction" target="_blank" rel="noopener noreferrer">GitHub</a></div></header>
+<main><section class="hero"><div class="intro"><p class="kicker">LOGISTIC REGRESSION  /  13 FEATURES</p><h1>Heart disease classification</h1><p>Run the trained classifier on a sample dataset record and compare its two class scores.</p></div><svg class="hero-art" aria-hidden="true" viewBox="0 0 330 155"><defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="white" opacity=".28"/></pattern></defs><rect width="330" height="155" fill="url(#dots)"/><path d="M0 78 L34 78 Q43 77 49 67 T68 77 L88 77 97 91 109 19 123 130 134 72 141 78 164 78 Q178 42 198 74 L206 78 233 78 243 90 254 33 266 111 277 71 285 78 334 78" transform="translate(0 0)" fill="none" stroke="currentColor" stroke-width="2.8" opacity="1" stroke-linejoin="round"/><path d="M0 78 L34 78 Q43 77 49 67 T68 77 L88 77 97 91 109 19 123 130 134 72 141 78 164 78 Q178 42 198 74 L206 78 233 78 243 90 254 33 266 111 277 71 285 78 334 78" transform="translate(0 2)" fill="none" stroke="currentColor" stroke-width="1" opacity="0.14400000000000002" stroke-linejoin="round"/><path d="M0 78 L34 78 Q43 77 49 67 T68 77 L88 77 97 91 109 19 123 130 134 72 141 78 164 78 Q178 42 198 74 L206 78 233 78 243 90 254 33 266 111 277 71 285 78 334 78" transform="translate(0 4)" fill="none" stroke="currentColor" stroke-width="1" opacity="0.128" stroke-linejoin="round"/><path d="M0 78 L34 78 Q43 77 49 67 T68 77 L88 77 97 91 109 19 123 130 134 72 141 78 164 78 Q178 42 198 74 L206 78 233 78 243 90 254 33 266 111 277 71 285 78 334 78" transform="translate(0 6)" fill="none" stroke="currentColor" stroke-width="1" opacity="0.112" stroke-linejoin="round"/><path d="M0 78 L34 78 Q43 77 49 67 T68 77 L88 77 97 91 109 19 123 130 134 72 141 78 164 78 Q178 42 198 74 L206 78 233 78 243 90 254 33 266 111 277 71 285 78 334 78" transform="translate(0 8)" fill="none" stroke="currentColor" stroke-width="1" opacity="0.096" stroke-linejoin="round"/><path d="M0 78 L34 78 Q43 77 49 67 T68 77 L88 77 97 91 109 19 123 130 134 72 141 78 164 78 Q178 42 198 74 L206 78 233 78 243 90 254 33 266 111 277 71 285 78 334 78" transform="translate(0 10)" fill="none" stroke="currentColor" stroke-width="1" opacity="0.08" stroke-linejoin="round"/><path d="M0 78 L34 78 Q43 77 49 67 T68 77 L88 77 97 91 109 19 123 130 134 72 141 78 164 78 Q178 42 198 74 L206 78 233 78 243 90 254 33 266 111 277 71 285 78 334 78" transform="translate(0 12)" fill="none" stroke="currentColor" stroke-width="1" opacity="0.064" stroke-linejoin="round"/><path d="M0 78 L34 78 Q43 77 49 67 T68 77 L88 77 97 91 109 19 123 130 134 72 141 78 164 78 Q178 42 198 74 L206 78 233 78 243 90 254 33 266 111 277 71 285 78 334 78" transform="translate(0 14)" fill="none" stroke="currentColor" stroke-width="1" opacity="0.048" stroke-linejoin="round"/><circle cx="206" cy="78" r="10" fill="currentColor" opacity=".2"/><circle cx="206" cy="78" r="4" fill="white"/></svg></section>
+<div class="notice" role="note">Use sample data only. This educational model cannot diagnose heart disease or estimate personal medical risk.</div><div class="workspace" id="workspace">
+<section class="panel input-panel"><div class="panel-title"><h2>Dataset record</h2><p>Change the sample values or run the example as it is.</p></div>
+<form id="heart-form">
+<div class="button-row main-actions"><button type="submit" class="primary">Run classifier</button><button class="secondary" type="reset">Restore example</button></div><div class="field-grid">
+
+<div class="field"><label for="age">Age (years)</label>
+<input id="age" name="age" type="number" min="29" max="77" step="1" value="52" required><small>Range 29–77</small></div>
+
+<div class="field"><label for="sex">Sex code</label>
+<select id="sex" name="sex" required><option value="0" >0</option><option value="1" selected>1</option></select>
+</div>
+
+<div class="field"><label for="cp">Chest pain code</label>
+<select id="cp" name="cp" required><option value="0" selected>0</option><option value="1" >1</option><option value="2" >2</option><option value="3" >3</option></select>
+</div>
+
+<div class="field"><label for="trestbps">Resting blood pressure</label>
+<input id="trestbps" name="trestbps" type="number" min="94" max="200" step="1" value="125" required><small>Range 94–200</small></div>
+
+<div class="field"><label for="chol">Cholesterol</label>
+<input id="chol" name="chol" type="number" min="126" max="564" step="1" value="212" required><small>Range 126–564</small></div>
+
+<div class="field"><label for="fbs">Fasting blood sugar code</label>
+<select id="fbs" name="fbs" required><option value="0" selected>0</option><option value="1" >1</option></select>
+</div>
+
+<div class="field"><label for="restecg">Resting ECG code</label>
+<select id="restecg" name="restecg" required><option value="0" >0</option><option value="1" selected>1</option><option value="2" >2</option></select>
+</div>
+
+<div class="field"><label for="thalach">Maximum heart rate</label>
+<input id="thalach" name="thalach" type="number" min="71" max="202" step="1" value="168" required><small>Range 71–202</small></div>
+
+<div class="field"><label for="exang">Exercise angina code</label>
+<select id="exang" name="exang" required><option value="0" selected>0</option><option value="1" >1</option></select>
+</div>
+
+<div class="field"><label for="oldpeak">Oldpeak (ST depression)</label>
+<input id="oldpeak" name="oldpeak" type="number" min="0" max="6.2" step="0.1" value="1.0" required><small>Range 0–6.2</small></div>
+
+<div class="field"><label for="slope">ST slope code</label>
+<select id="slope" name="slope" required><option value="0" >0</option><option value="1" >1</option><option value="2" selected>2</option></select>
+</div>
+
+<div class="field"><label for="ca">CA code</label>
+<select id="ca" name="ca" required><option value="0" >0</option><option value="1" >1</option><option value="2" selected>2</option><option value="3" >3</option><option value="4" >4</option></select>
+</div>
+
+<div class="field"><label for="thal">Thal code</label>
+<select id="thal" name="thal" required><option value="0" >0</option><option value="1" >1</option><option value="2" >2</option><option value="3" selected>3</option></select>
+</div>
+
+</div><div class="button-row"><button class="primary" type="submit">Run classifier</button></div></form></section>
+<section class="panel result-panel" aria-live="polite"><div class="panel-title"><h2>Classification result</h2><p>Scores for the two dataset classes.</p></div><div role="alert" class="error" id="error" hidden></div>
+<div id="result" class="empty-state"><div class="empty-icon"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg></div><h3>Ready to classify</h3><p>Run the model on the sample record to compare both scores.</p></div>
+<div class="local"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>Inputs stay in this browser</div></section></div>
+<section id="model" class="model"><p class="kicker">Model details</p><p>This logistic regression model uses all 13 raw features from heart.csv. The original notebook reported 79.51% accuracy. The dataset contains 723 duplicate rows, so the same records may have appeared in both training and testing. The class scores have no clinical interpretation.</p></section></main>
+<footer><span>HeartCare AI · Ganesh Yadav</span><span>CodeAlpha Machine Learning Internship</span></footer>
+<script type="module" src="./app.mjs"></script></body></html>
